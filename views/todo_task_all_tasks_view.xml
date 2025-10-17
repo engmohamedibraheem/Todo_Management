@@ -1,0 +1,75 @@
+<odoo>
+    <record id="to_do_all_tasks_form_view" model="ir.ui.view">
+        <field name="name">To Do Form View</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <field name="status" widget="statusbar"/>
+                        <button name="action_in_progress" type="object" class="btn-primary" string="In Progress" invisible="status != 'new'"/>
+                        <button name="action_completed" type="object" class="btn-success" string="Completed" invisible="status != 'in_progress'"/>
+                    </header>
+                    <h1 class="oe_title">
+                        <label for="task_name"/>
+                        <field name="task_name"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="assign_to" widget="many2many_tags"/>
+                            <field name="due_date"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="to_do_all_tasks_tree_view" model="ir.ui.view">
+        <field name="name">To Do All Tasks Tree View</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="task_name"/>
+                <field name="assign_to"/>
+                <field name="description"/>
+                <field name="due_date"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+    <record id="todo_all_tasks_search_view" model="ir.ui.view">
+        <field name="name">Todo All Tasks Search View</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="task_name"/>
+                <field name="assign_to"/>
+                <filter name="is_new" string="New" domain="[('status','=','new')]"/>
+                <filter name="is_in_progress" string="In Progress" domain="[('status','=','in_progress')]"/>
+                <filter name="is_completed" string="Completed" domain="[('status','=','completed')]"/>
+                <filter name="group_assign_to" string="Assign To" context="{'group_by':'assign_to'}"/>
+                <filter name="group_status" string="Status" context="{'group_by':'status'}"/>
+                <filter name="group_due_date" string="Due Date" context="{'group_by':'due_date'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="to_do_all_tasks_action" model="ir.actions.act_window">
+        <field name="name">To Do All Tasks</field>
+        <field name="res_model">todo.task</field>
+    </record>
+    <menuitem
+            id="todo_all_tasks_menu_item"
+            name="All Tasks"
+            parent="to_do_parent_menu"
+            action="to_do_all_tasks_action"
+    />
+</odoo>

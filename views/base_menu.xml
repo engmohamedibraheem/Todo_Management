@@ -1,0 +1,12 @@
+<odoo>
+    <menuitem
+    id="to_do_root_menu"
+    name="To Do"
+    web_icon="To_do Management/static/description/icon.png"
+    />
+    <menuitem
+    id="to_do_parent_menu"
+    name="To Do"
+    parent="to_do_root_menu"
+    />
+</odoo>
